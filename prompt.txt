@@ -1,0 +1,171 @@
+✅ Frontend:
+React.js – Component-based UI
+
+Tailwind CSS – For clean, responsive design
+
+Video.js or ReactPlayer – For video embedding
+
+Framer Motion or GSAP – For animations
+
+Axios – To connect frontend with FastAPI backend
+
+✅ Backend:
+FastAPI – High-performance Python web framework
+
+MySQL – Relational database
+
+SQLAlchemy or Tortoise ORM – For DB handling
+
+Pydantic – Data validation & serialization
+
+JWT – Authentication (via fastapi-jwt-auth or similar)
+
+🔧 Full Project Description (Updated with Your Stack)
+🧩 Title: Smart Electronic Service Hub (SESH)
+🔐 User Roles:
+Customer
+
+Vendor
+
+Admin
+
+🖼️ Frontend Pages:
+1. Home Page
+Welcome video using ReactPlayer (intro to platform)
+
+Login/Signup buttons
+
+Optional: 3D interactive background using three.js with React wrapper
+
+2. Auth Pages
+Customer Sign Up / Sign In
+
+Vendor Sign Up / Sign In
+
+Admin Sign In
+
+3. Customer Dashboard
+Create Service Request:
+
+Device type
+
+Issue description
+
+Location (free text)
+
+View vendor responses (accepted/rejected, with price)
+
+Accept or reject vendor quote
+
+4. Vendor Dashboard
+See matched service requests (matched by service + fuzzy location)
+
+Accept/Reject
+
+If accepted, popup opens to enter a price
+
+After sending price, vendor sees customer's decision
+
+5. Admin Dashboard
+View:
+
+Live feed of customer-vendor interactions
+
+All requests (status, timestamps)
+
+Active/rejected/accepted count
+
+Optional analytics (charts of daily/weekly activity)
+
+⚙️ Backend Logic (FastAPI + MySQL)
+📌 Key Features:
+Auth
+
+FastAPI JWT auth for Customer, Vendor, Admin
+
+Hash passwords (e.g., using passlib)
+
+Request Handling
+
+Customer submits a service request
+
+Backend matches vendors based on:
+
+service_type (exact match)
+
+location (case-insensitive + fuzzy matching)
+
+e.g., “Vidyanagar Hubli” ≈ “Vidya Nagar Hubli”
+
+Vendor Response
+
+Vendor accepts/rejects
+
+On accept → must send price
+
+Request + price sent back to customer dashboard
+
+Customer Decision
+
+Customer accepts/rejects vendor quote
+
+Response pushed back to vendor dashboard
+
+Admin Monitor
+
+Store and fetch logs of all activity:
+
+Request creation
+
+Vendor actions
+
+Customer decisions
+
+Expose APIs to fetch filtered analytics
+
+Multiple Vendor Offers
+
+Vendors who match a customer request can all respond
+
+Customer dashboard lists all vendor responses
+
+Customer picks one; others are marked as “rejected”
+
+🧠 Location Matching (Important)
+Use case-insensitive + partial/fuzzy logic:
+
+Normalize locations (e.g., lowercase, strip spaces/punctuation)
+
+Use:
+
+Python's difflib or fuzzywuzzy for fuzzy match
+
+SQL LIKE + full-text search + trigram indexing (if needed)
+
+🗂️ MySQL Tables (Simplified)
+users (customer/vendor/admin)
+sql
+Copy code
+id | name | email | password | role | location | services (for vendor)
+requests
+sql
+Copy code
+id | customer_id | device_type | description | location | status
+vendor_responses
+sql
+Copy code
+id | request_id | vendor_id | status | price | customer_decision
+admin_logs
+sql
+Copy code
+id | action | user_id | timestamp | details
+🔁 API Endpoints (FastAPI)
+Method	Endpoint	Purpose
+POST	/auth/customer/signup	Customer register
+POST	/auth/vendor/signup	Vendor register
+POST	/auth/login	Login (all roles)
+POST	/requests/create	Customer creates request
+GET	/requests/vendor	Vendor fetches matching requests
+POST	/requests/respond	Vendor accepts/rejects with price
+POST	/requests/customer/decision	Customer accepts/rejects vendor quote
+GET	/admin/dashboard	Admin gets all logs

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Loading Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .image-test { margin: 20px 0; }
+        img { max-width: 300px; border: 1px solid #ccc; }
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+<body>
+    <h1>Image Loading Test</h1>
+    <p>Testing if images can be loaded from the backend...</p>
+    
+    <div class="image-test">
+        <h3>Test Image 1:</h3>
+        <img 
+            src="http://localhost:8000/uploads/4769d0d7-a28a-45a5-bfab-350a00ad8937.png" 
+            alt="Test Image 1"
+            onload="console.log('Image 1 loaded successfully')"
+            onerror="console.error('Image 1 failed to load')"
+        />
+        <div id="status1"></div>
+    </div>
+    
+    <div class="image-test">
+        <h3>Test Image 2:</h3>
+        <img 
+            src="http://localhost:8000/uploads/525ad83f-c101-49ec-b3ff-802dbebf5bd4.png" 
+            alt="Test Image 2"
+            onload="console.log('Image 2 loaded successfully')"
+            onerror="console.error('Image 2 failed to load')"
+        />
+        <div id="status2"></div>
+    </div>
+    
+    <script>
+        // Test image loading
+        function testImage(url, statusId) {
+            const img = new Image();
+            img.onload = function() {
+                document.getElementById(statusId).innerHTML = '<span class="success">✅ Image loaded successfully</span>';
+                console.log('Image loaded:', url);
+            };
+            img.onerror = function() {
+                document.getElementById(statusId).innerHTML = '<span class="error">❌ Image failed to load</span>';
+                console.error('Image failed to load:', url);
+            };
+            img.src = url;
+        }
+        
+        // Test both images
+        testImage('http://localhost:8000/uploads/4769d0d7-a28a-45a5-bfab-350a00ad8937.png', 'status1');
+        testImage('http://localhost:8000/uploads/525ad83f-c101-49ec-b3ff-802dbebf5bd4.png', 'status2');
+    </script>
+</body>
+</html> 
