@@ -1,4 +1,4 @@
-# Smart Electronic Service Hub (SESH)
+# MarketMate
 
 A full-stack web application for connecting customers with electronic service vendors.
 
