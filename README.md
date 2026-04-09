@@ -2,6 +2,9 @@
 
 A full-stack web application for connecting customers with electronic service vendors.
 
+## Working model
+https://drive.google.com/file/d/1_RVQP0vMLiGq0tQWiG4EnrUA_JiFFL3J/view?usp=sharing
+
 ## 🚀 Features
 
 - **Multi-role Authentication**: Customer, Vendor, and Admin roles
